@@ -1,26 +1,12 @@
 package wordlists
 
-import (
-	"fmt"
-	"hash/crc32"
-	"strings"
-)
-
-func init() {
-	// Ensure word list is correct
-	// $ wget https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/japanese.txt
-	// $ crc32 japanese.txt
-	// 0acc1419
-	checksum := crc32.ChecksumIEEE([]byte(japanese))
-	if fmt.Sprintf("%x", checksum) != "acc1419" {
-		panic(fmt.Sprintf("japanese checksum invalid: %x", checksum))
-	}
+// Japanese returns a fresh copy of the BIP-39 Japanese word list.
+// https://github.com/bitcoin/bips/blob/master/bip-0039/japanese.txt
+func Japanese() []string {
+	return split(japanese, 0x0acc1419)
 }
 
-// Japanese is a slice of mnemonic words taken from the bip39 specification
-// https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/japanese.txt
-var Japanese = strings.Split(strings.TrimSpace(japanese), "\n")
-var japanese = `あいこくしん
+const japanese = `あいこくしん
 あいさつ
 あいだ
 あおぞら

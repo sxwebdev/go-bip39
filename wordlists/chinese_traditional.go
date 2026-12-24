@@ -1,26 +1,12 @@
 package wordlists
 
-import (
-	"fmt"
-	"hash/crc32"
-	"strings"
-)
-
-func init() {
-	// Ensure word list is correct
-	// $ wget https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/chinese_traditional.txt
-	// $ crc32 chinese_traditional.txt
-	// 3c20b443
-	checksum := crc32.ChecksumIEEE([]byte(chineseTraditional))
-	if fmt.Sprintf("%x", checksum) != "3c20b443" {
-		panic("chineseTraditional checksum invalid")
-	}
+// ChineseTraditional returns a fresh copy of the BIP-39 Traditional Chinese word list.
+// https://github.com/bitcoin/bips/blob/master/bip-0039/chinese_traditional.txt
+func ChineseTraditional() []string {
+	return split(chineseTraditional, 0x3c20b443)
 }
 
-// ChineseTraditional is a slice of mnemonic words taken from the bip39 specification
-// https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/chinese_traditional.txt
-var ChineseTraditional = strings.Split(strings.TrimSpace(chineseTraditional), "\n")
-var chineseTraditional = `的
+const chineseTraditional = `的
 一
 是
 在

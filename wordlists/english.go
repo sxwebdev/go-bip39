@@ -1,26 +1,12 @@
 package wordlists
 
-import (
-	"fmt"
-	"hash/crc32"
-	"strings"
-)
-
-func init() {
-	// Ensure word list is correct
-	// $ wget https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/english.txt
-	// $ crc32 english.txt
-	// c1dbd296
-	checksum := crc32.ChecksumIEEE([]byte(english))
-	if fmt.Sprintf("%x", checksum) != "c1dbd296" {
-		panic("english checksum invalid")
-	}
+// English returns a fresh copy of the BIP-39 English word list.
+// https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt
+func English() []string {
+	return split(english, 0xc1dbd296)
 }
 
-// English is a slice of mnemonic words taken from the bip39 specification
-// https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/english.txt
-var English = strings.Split(strings.TrimSpace(english), "\n")
-var english = `abandon
+const english = `abandon
 ability
 able
 about

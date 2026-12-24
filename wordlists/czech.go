@@ -1,26 +1,12 @@
 package wordlists
 
-import (
-	"fmt"
-	"hash/crc32"
-	"strings"
-)
-
-func init() {
-	// Ensure word list is correct
-	// $ wget https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/czech.txt
-	// $ crc32 czech.txt
-	// d1b5fda0
-	checksum := crc32.ChecksumIEEE([]byte(czech))
-	if fmt.Sprintf("%x", checksum) != "d1b5fda0" {
-		panic("czech checksum invalid")
-	}
+// Czech returns a fresh copy of the BIP-39 Czech word list.
+// https://github.com/bitcoin/bips/blob/master/bip-0039/czech.txt
+func Czech() []string {
+	return split(czech, 0xd1b5fda0)
 }
 
-// Czech is a slice of mnemonic words taken from the bip39 specification
-// https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/czech.txt
-var Czech = strings.Split(strings.TrimSpace(czech), "\n")
-var czech = `abdikace
+const czech = `abdikace
 abeceda
 adresa
 agrese

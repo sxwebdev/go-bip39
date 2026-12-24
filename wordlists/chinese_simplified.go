@@ -1,26 +1,12 @@
 package wordlists
 
-import (
-	"fmt"
-	"hash/crc32"
-	"strings"
-)
-
-func init() {
-	// Ensure word list is correct
-	// $ wget https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/chinese_simplified.txt
-	// $ crc32 chinese_simplified.txt
-	// e3721bbf
-	checksum := crc32.ChecksumIEEE([]byte(chineseSimplified))
-	if fmt.Sprintf("%x", checksum) != "e3721bbf" {
-		panic("chineseSimplified checksum invalid")
-	}
+// ChineseSimplified returns a fresh copy of the BIP-39 Simplified Chinese word list.
+// https://github.com/bitcoin/bips/blob/master/bip-0039/chinese_simplified.txt
+func ChineseSimplified() []string {
+	return split(chineseSimplified, 0xe3721bbf)
 }
 
-// ChineseSimplified is a slice of mnemonic words taken from the bip39 specification
-// https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/chinese_simplified.txt
-var ChineseSimplified = strings.Split(strings.TrimSpace(chineseSimplified), "\n")
-var chineseSimplified = `的
+const chineseSimplified = `的
 一
 是
 在

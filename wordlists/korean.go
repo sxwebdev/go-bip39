@@ -1,26 +1,12 @@
 package wordlists
 
-import (
-	"fmt"
-	"hash/crc32"
-	"strings"
-)
-
-func init() {
-	// Ensure word list is correct
-	// $ wget https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/korean.txt
-	// $ crc32 korean.txt
-	// 4ef461eb
-	checksum := crc32.ChecksumIEEE([]byte(korean))
-	if fmt.Sprintf("%x", checksum) != "4ef461eb" {
-		panic("korean checksum invalid")
-	}
+// Korean returns a fresh copy of the BIP-39 Korean word list.
+// https://github.com/bitcoin/bips/blob/master/bip-0039/korean.txt
+func Korean() []string {
+	return split(korean, 0x4ef461eb)
 }
 
-// Korean is a slice of mnemonic words taken from the bip39 specification
-// https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/korean.txt
-var Korean = strings.Split(strings.TrimSpace(korean), "\n")
-var korean = `가격
+const korean = `가격
 가끔
 가난
 가능

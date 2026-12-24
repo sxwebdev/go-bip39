@@ -1,26 +1,12 @@
 package wordlists
 
-import (
-	"fmt"
-	"hash/crc32"
-	"strings"
-)
-
-func init() {
-	// Ensure word list is correct
-	// $ wget https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/italian.txt
-	// $ crc32 italian.txt
-	// 2fc7d07e
-	checksum := crc32.ChecksumIEEE([]byte(italian))
-	if fmt.Sprintf("%x", checksum) != "2fc7d07e" {
-		panic("italian checksum invalid")
-	}
+// Italian returns a fresh copy of the BIP-39 Italian word list.
+// https://github.com/bitcoin/bips/blob/master/bip-0039/italian.txt
+func Italian() []string {
+	return split(italian, 0x2fc7d07e)
 }
 
-// Italian is a slice of mnemonic words taken from the bip39 specification
-// https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/italian.txt
-var Italian = strings.Split(strings.TrimSpace(italian), "\n")
-var italian = `abaco
+const italian = `abaco
 abbaglio
 abbinato
 abete

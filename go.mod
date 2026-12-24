@@ -1,5 +1,5 @@
 module github.com/sxwebdev/go-bip39
 
-go 1.24
+go 1.27.0
 
-require golang.org/x/crypto v0.40.0
+require golang.org/x/text v0.45.0
